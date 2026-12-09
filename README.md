@@ -16,7 +16,11 @@ I designed this custom 2-layer X-frame PCB in KiCad to act as both the frame and
 | **Motor 1 (Bottom-Right)** | `IO4` | `J3` / `Q1` | PWM motor control |
 | **Motor 2 (Top-Left)** | `IO5` | `J8` / `Q5` | PWM motor control |
 | **Motor 3 (Top-Right)** | `IO6` | `J9` / `Q6` | PWM motor control |
-| **Motor 4 (Bottom-Left)** | `IO7` | `J10` / `Q7` | PWM motor control |
+| **Motor 4 (Bottom-Left)** | `IO7` | `J10` / `Q7` | PWM motor control |<img width="1920" height="1080" alt="1000097272" src="https://github.com/user-attachments/assets/ee405e92-9a69-447b-83e5-6f729b29e14e" />
+<img width="1920" height="1080" alt="1000097273" src="https://github.com/user-attachments/assets/fb14ca9b-8e62-4944-a8ba-ecd0b28e15b7" />
+<img width="1920" height="1080" alt="1000097272" src="https://github.com/user-attachments/assets/12d39665-3dd0-4ecf-9673-e24cceaa2615" />
+<img width="1920" height="1080" alt="1000097273" src="https://github.com/user-attachments/assets/a8bace43-0878-47d9-a4ca-3b191a38856f" />
+
 | **MPU-6050 SDA** | `IO8` | `J1` | I2C data (4.7k pull-up) |
 | **MPU-6050 SCL** | `IO9` | `J1` | I2C clock (4.7k pull-up) |
 | **Status LED** | `IO14` | `J4` | External RGB / status LED |
@@ -59,3 +63,18 @@ All parts, quantities, and links are listed in [`bom.csv`](./bom.csv):
 2. Cut and solder the female header (`J1`) for the MPU-6050 and the male pin headers (`J3, J4, J8, J9, J10, J11`).
 3. Push the four 8520 motors into the frame mounts (check CW/CCW prop directions) and plug the MPU-6050 into `J1`.
 4. Hold `BOOT` (`SW2`), press `RESET` (`SW1`), plug in a USB-C cable, and flash `flight_controller.ino` from Arduino IDE (`ESP32S3 Dev Module` with `USB CDC On Boot` enabled).
+
+
+## Design Screenshots
+
+### 3D View
+![3D View](images/pcb_3d.png)
+
+### PCB Layout
+![PCB Layout](images/pcb_layout.png)
+
+### Schematic
+![Schematic](images/schematic.png)
+
+### Wiring Diagram
+![Wiring Diagram](images/wiring.png)
