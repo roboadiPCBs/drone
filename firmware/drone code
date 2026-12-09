@@ -1,0 +1,227 @@
+#include <Wire.h>
+#include <Wire.h>
+#include <WebServer.h>
+#include <math.h>
+
+
+#define PIN_M1_RR   4
+#define PIN_M2_FL   5
+#define PIN_M3_FR   6
+#define PIN_M4_RL   7
+#define PIN_SDA     8
+#define PIN_SCL     9
+#define PIN_LED     14
+
+
+#define ROLL_SIGN   1
+#define PITCH_SIGN  1
+#define YAW_SIGN    1
+#define SWAP_XY     false
+ 
+
+const char* AP_SSID = "ESP32-S3-DRONE";
+const char* AP_PASS = "12345678";
+
+
+#define PWN_FREQ     20000
+#define PWN_RES      10
+#define PWN_MAX      1023
+#define IDLE_THROT   90
+
+
+float Kp_roll  = 2.1f, Ki_roll  = 0.02f, Kd_roll  = 0.65f;
+float Kp_pitch = 2.1f, Ki_pitch = 0.02f, Kd_pitch = 0.65f;
+float Kp_yaw   = 3.0f, Ki_yaw   = 0.01f, Kd_yaw   = 0.00f;
+
+
+WebServer server(80);
+const uint8_t MPU_ADDR = 0x68;
+float gyroOffsetX = 0, gyroOffsetY = 0, gyroOffsetZ = 0;
+float angleRoll = 0, anglePitch = 0;
+float rollRate = 0, pitchRate = 0, yawRate = 0;
+float intRoll = 0, intPitch = 0, intYaw = 0;
+
+
+volatile bool armed = false;
+volatile int cmdThrottle = 0;
+volatile float cmdRoll =0, cmdPitch = 0, cmdYaw = 0;
+volatile unsigned long lastCmdTime = 0;
+unsigned long lastLoopMicros = 0;
+const float LOOP_DT = 0.004f;
+
+
+const char INDEX_HTML[] PROGMEM = R"=====(
+<!DOCTYPE html><html><head>
+,meta name="viewport"  content="width=device-width,intial-scale=1,maximum-scale=1,user-scalable=no">
+<style>
+body{background:#111;color:#fff;font-family:sans-serif;text-align:center;padding:15px}
+button{width:100%;padding:15px;font-size:20px;font-weigth:bold;border:none;border-radius:10px;background:#2e7d32;color:#fff}
+button.on{background:#c62828}
+input[type=range]{width:90%;heigth:35px;margin:10px 0}
+.row{display:flex;justify-content:space-around;margin-top:15px}
+.btn{width:45%;padding:20px;background:#0288d1;font-size:18px}
+</style></head><body>
+<button id="arm"  onclick="armToggle()">ARM DRONE</button>
+<p>THROTTLE:  <span id="tv">0</span></p>
+<input type="range" id="th" min="0" max="850" value="0" oninput="upd()">
+<div class="row">
+<button class="btn" ontouchstart="setPR(15,0)" ontouchend="setPR(0,0)">FORWARD</button>
+</div>
+<div class="row">
+<button class="btn" ontouchstart="setPR(0,-15)" ontouchend="setPR(0,0)">LEFT</button>
+<button class="btn" ontouchstart="setPR(0,15)" ontouchend="setPR(0,0)">RIGHT</button>
+</div>
+<div class="row">
+<button class="btn" ontouchstart="setPR(-15,0)" ontouchend="setPR(0,0)">BACK</button>
+</div>
+<script>
+let a=0,t=0,p=0,r=0;
+function armToggle(){a=a?0:1;if(!a){t=0;document.getElementById('th').value=0;}
+let b=document.getElementById('arm');b.innerText=a?'DISARM (STOP)':'ARM DRONE';b.className=a?'on':'';upd();}
+function upd(){t=document.getElementById('th').value;document.getElementById('tv').innerText=t;}
+function setPR(np,nr){p=np;r=nr;}
+setInterval(()=>{fetch('/c?a='+a+'&t='+t+'&y=0&p='+p+'&r='+r).catch(()=>{});},50);
+</script></body></html>
+)=====";
+
+
+void setLed(uint8_t r, uint8_t g, uint8_t b) {
+  rgbLedWrite(PIN_LED, r, g, b);
+}
+
+bool initMPU() {
+  Wire.beginTransmission(MPU_ADDR);
+  Wire.write(0x6B); Wire.write(0x00);
+  if (Wire.endTransmission() != 0) return false;
+  Wire.beginTransmission(MPU_ADDR); Wire.write(0x1A); Wire.write(0x03); Wire.endTransmission();
+  Wire.beginTransmission(MPU_ADDR); Wire.write(0x1B); Wire.write(0x08); Wire.endTransmission();
+  Wire.beginTransmission(MPU_ADDR); Wire.write(0x1C); Wire.write(0x10); Wire.endTransmission();
+  return true;
+}
+
+void readRawMPU(int16_t &ax, int16_t &ay, int16_t &az, int16_t &gx, int16_t &gy, int16_t &gz) {
+  Wire.beginTransmission(MPU_ADDR);
+  Wire.write(0x3B);
+  Wire.endTransmission(false);
+  Wire.requestFrom(MPU_ADDR, (uint8_t)14, (uint8_t)true);
+  ax = (Wire.read() << 8) | Wire.read();
+  ay = (Wire.read() << 8) | Wire.read();
+  az = (Wire.read() << 8) | Wire.read();
+  Wire.read(); Wire.read();
+  gx = (Wire.read() << 8) | Wire.read();
+  gy = (Wire.read() << 8) | Wire.read();
+  gz = (Wire.read() << 8) | Wire.read();
+}
+
+void calibrateGyro() {
+  setLed(40, 30, 0);
+  long sx = 0, sy = 0, sz = 0;
+  int16_t ax, ay, az, gx, gy, gz;
+  for (int i = 0; i < 500; i++) {
+    readRawMPU(ax, ay, az, gx, gy, gz);
+    sx += gx; sy += gy; sz += gz;
+    delay(3);
+  }
+  gyroOffsetX = sx / 500.0f;
+  gyroOffsetY = sy / 500.0f;
+  gyroOffsetZ = sz / 500.0f;
+}
+
+void writeMotors(int m1, int m2, int m3, int m4) {
+  ledcWrite(PIN_M1_RR, constrain(m1, 0, PWM_MAX));
+  ledcWrite(PIN_M2_FL, constrain(m2, 0, PWM_MAX));
+  ledcWrite(PIN_M3_FR, constrain(m3, 0, PWM_MAX));
+  ledcWrite(PIN_M4_RL, constrain(m4, 0, PWM_MAX));
+}
+
+void setup() {
+  Serial.begin(115200);
+  ledcAttach(PIN_M1_RR, PWM_FREQ, PWM_RES);
+  ledcAttach(PIN_M2_FL, PWM_FREQ, PWM_RES);
+  ledcAttach(PIN_M3_FR, PWM_FREQ, PWM_RES);
+  ledcAttach(PIN_M4_RL, PWM_FREQ, PWM_RES);
+  writeMotors(0, 0, 0, 0);
+
+  Wire.begin(PIN_SDA, PIN_SCL, 400000);
+  if (!initMPU()) {
+    setLed(50, 0, 0);
+    while (1) { delay(100); }
+  }
+  calibrateGyro();
+
+  WiFi.softAP(AP_SSID, AP_PASS);
+  server.on("/", []() { server.send_P(200, "text/html", INDEX_HTML); });
+  server.on("/c", []() {
+    if (server.hasArg("a")) armed = (server.arg("a").toInt() == 1);
+    if (server.hasArg("t")) cmdThrottle = server.arg("t").toInt();
+    if (server.hasArg("y")) cmdYaw = server.arg("y").toFloat();
+    if (server.hasArg("p")) cmdPitch = server.arg("p").toFloat();
+    if (server.hasArg("r")) cmdRoll = server.arg("r").toFloat();
+    lastCmdTime = millis();
+    server.send(200, "text/plain", "OK");
+  });
+  server.begin();
+  setLed(0, 0, 40);
+  lastLoopMicros = micros();
+}  
+
+
+void loop() {
+  server.handleClient();
+  unsigned long now = micros();
+  if (now - lastLoopMicros < 4000) return;
+  lastLoopMicros = now;
+
+  int16_t ax, ay, az, gx, gy, gz;
+  readRawMPU(ax, ay, az, gx, gy, gz);
+
+  float rawGx = (gx - gyroOffsetX) / 65.5f;
+  float rawGy = (gy - gyroOffsetY) / 65.5f;
+  yawRate     = ((gz - gyroOffsetZ) / 65.5f) * YAW_SIGN;
+  float rawAx = (float)ax, rawAy = (float)ay, rawAz = (float)az;
+
+  if (SWAP_XY) {
+    rollRate = rawGy * ROLL_SIGN; pitchRate = rawGx * PITCH_SIGN;
+    float tmp = rawAx; rawAx = rawAy; rawAy = tmp;
+  } else {
+    rollRate = rawGx * ROLL_SIGN; pitchRate = rawGy * PITCH_SIGN;
+  }
+
+  float accRoll  = atan2(rawAy, rawAz) * 57.2958f * ROLL_SIGN;
+  float accPitch = atan2(-rawAx, sqrt(rawAy * rawAy + rawAz * rawAz)) * 57.2958f * PITCH_SIGN;
+  angleRoll  = 0.98f * (angleRoll  + rollRate  * LOOP_DT) + 0.02f * accRoll;
+  anglePitch = 0.98f * (anglePitch + pitchRate * LOOP_DT) + 0.02f * accPitch;
+
+  if (armed && (millis() - lastCmdTime > 500)) {
+    armed = false; cmdThrottle = 0; setLed(50, 0, 0);
+  }
+
+  if (!armed || cmdThrottle < 20) {
+    writeMotors(0, 0, 0, 0);
+    intRoll = intPitch = intYaw = 0;
+    setLed(0, armed ? 40 : 0, armed ? 0 : 40);
+    return;
+  }
+  setLed(0, 40, 0);
+
+  float errRoll  = cmdRoll  - angleRoll;
+  float errPitch = cmdPitch - anglePitch;
+  float errYaw   = cmdYaw   - yawRate;
+
+  intRoll  = constrain(intRoll  + errRoll  * LOOP_DT, -150.0f, 150.0f);
+  intPitch = constrain(intPitch + errPitch * LOOP_DT, -150.0f, 150.0f);
+  intYaw   = constrain(intYaw   + errYaw   * LOOP_DT, -150.0f, 150.0f);
+
+  float pidRoll  = (Kp_roll  * errRoll)  + (Ki_roll  * intRoll)  - (Kd_roll  * rollRate);
+  float pidPitch = (Kp_pitch * errPitch) + (Ki_pitch * intPitch) - (Kd_pitch * pitchRate);
+  float pidYaw   = (Kp_yaw   * errYaw)   + (Ki_yaw   * intYaw);
+
+int base = IDLE_THROT + cmdThrottle;
+writeMotors(base + pidPitch - pidRoll + pidYaw, 
+                   base - pidPitch + pidRoll + pidYaw,
+                   base - pidPitch - pidRoll - pidYaw,
+                   base + pidPitch + pidRoll - pidYaw
+  );
+}
+
+
