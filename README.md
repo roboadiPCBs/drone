@@ -65,16 +65,8 @@ All parts, quantities, and links are listed in [`bom.csv`](./bom.csv):
 4. Hold `BOOT` (`SW2`), press `RESET` (`SW1`), plug in a USB-C cable, and flash `flight_controller.ino` from Arduino IDE (`ESP32S3 Dev Module` with `USB CDC On Boot` enabled).
 
 
-## Design Screenshots
+![pcb.png](images/pcb.png)
 
-### 3D View
-![3D View](images/pcb_3d.png)
+![schematic.png](images/schematic.png)
 
-### PCB Layout
-![PCB Layout](images/pcb_layout.png)
-
-### Schematic
-![Schematic](images/schematic.png)
-
-### Wiring Diagram
-![Wiring Diagram](images/wiring.png)
+![cart.png](images/cart.png)
