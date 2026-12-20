@@ -67,6 +67,6 @@ All parts, quantities, and links are listed in [`bom.csv`](./bom.csv):
 
 ![pcb.png](images/pcb.png)
 
-![schematic.png](images/schematic.png)
+![schematic.png](images/updatedschematic.png)
 
 ![cart.png](images/cart.png)
