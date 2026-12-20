@@ -1,27 +1,23 @@
-Part Name,Designator,Specs / Footprint,Quantity,Unit Price (INR),Total Price (INR),Unit Price (USD),Total Price (USD),Purchase Link,Notes
-Custom X-Frame Drone Flight Controller PCB (5 Bare Boards),PCB,2-Layer Custom X-Frame PCB (No PCBA),1,963.14,963.14,10.40,10.40,https://cart.jlcpcb.com/,JLCPCB Merchandise Total ($10.40)
-JLCPCB International Shipping (ePost),JLC-SHIP,ePost Air Shipping to India (India Post),1,1008.52,1008.52,10.89,10.89,https://cart.jlcpcb.com/,JLCPCB ePost Shipping ($10.89)
-ESP32-S3-WROOM-1-N4R8 Module,U1,ESP32-S3-WROOM-1,1,419.00,419.00,4.52,4.52,https://robu.in/product/espressif-esp32-s3-wroom-1-n4r8-modules/,Main flight controller MCU
-AMS1117-3.3 Voltage Regulator,U2,SOT-223,1,39.00,39.00,0.42,0.42,https://robu.in/product/ams1117-3-3-advanced-monolithic-systems-3-3v-1a-fixed-output-ldo-linear-voltage-regulator-4-pin-sot-223/,3.3V voltage regulator
-TP4056 Li-Ion Charger IC,U3,SOP-8 / ESOP-8,1,13.00,13.00,0.14,0.14,https://robu.in/product/1-month-warranty-1253/,1S LiPo charging IC
-AO3400 N-Channel MOSFET,"Q1, Q5, Q6, Q7",SOT-23,4,2.67,10.68,0.03,0.12,https://robu.in/product/ao3400-hxy-mosfet-30v-5-8a-30m%CF%8910v5-8a-1-4w-700mv-1-n-channel-sot-23-mosfets-rohs/,Motor PWM drivers
-1N5819 Schottky Diode,"D1, D5, D6, D7",DO-214AC (SMA),4,1.64,6.56,0.02,0.07,https://robu.in/product/1n5819-kexin-40v-500mv1a-1a-do-214acsma-schottky-diodes-rohs/,Flyback protection diodes
-USB Type-C 16-Pin Female Connector,J2,TYPE-C-31-M-39 (16P SMD),1,40.00,40.00,0.43,0.43,https://robu.in/product/type-c-31-m-39-hroparts-5a-1-16p-female-30%E2%84%8385%E2%84%83-type-c-smd-usb-connectors-rohs/,USB 2.0 SMD receptacle
-SMD Tactile Switch (3x4mm),"SW1, SW2",STS342A4P SMD,2,1.97,3.94,0.02,0.04,https://robu.in/product/sts342a4p-smd-342mm-micro-button-tact-switch-4-pin/,RESET and BOOT buttons
-10uF 25V SMD Ceramic Capacitor,"C1, C2, C3, C5",0805,4,2.47,9.88,0.03,0.11,https://robu.in/product/10uf-10000nf-25-v-capacitor-0805-smd-package-pack-of-10/,Decoupling capacitors
-1uF 50V SMD Ceramic Capacitor,C4,0805,1,0.97,0.97,0.01,0.01,https://robu.in/product/1uf-1000nf-50v-capacitor-0805-smd-package-pack-of-10/,Filter capacitor
-100nF 50V SMD Ceramic Capacitor,"C6, C7, C8",0805,3,0.69,2.07,0.01,0.02,https://robu.in/product/100nf-805-surface-mount-multilayer-ceramic-capacitorreel-of-4000/,Bypass capacitors
-5.1k Ohm 1% SMD Resistor,"R1, R2",0805,2,0.33,0.66,0.004,0.01,https://robu.in/product/rc0805fr-075k1l-yageo-res-thick-film-0805-5-1k-ohm-1-0-125w1-8w-%25c2%25b1100ppm-c-pad-smd-t-r/,USB-C CC pull-down resistors
-10k Ohm 1/8W SMD Resistor,"R11, R17, R19, R21, R6",0805,5,0.30,1.50,0.003,0.02,https://robu.in/product/10k-ohm-1-8w-805-resistorreel-of-5000/,Pull-up and pull-down resistors
-100 Ohm 1/8W SMD Resistor,"R16, R18, R20, R7",0805,4,0.25,1.00,0.003,0.01,https://robu.in/product/rc0805fr-07100rl-yageo-res-thick-film-0805-100-ohm-1-0-125w1-8w-%25c2%25b1100ppm-c-pad-smd-t-r/,MOSFET gate resistors
-4.7k Ohm 1/4W SMD Resistor,"R3, R4",0805,2,0.24,0.48,0.003,0.01,https://robu.in/product/yageo-4-7k-ohm-1-4w-0805-surface-mount-resistor-pack-of-50/,I2C pull-up resistors
-2k Ohm 1% SMD Resistor,R5,0805,1,0.18,0.18,0.002,0.002,https://robu.in/product/rc0805fr-072kl-yageo-res-thick-film-0805-2k-ohm-1-0-125w1-8w-%25c2%25b1100ppm-c-pad-smd-t-r/,TP4056 PROG resistor
-330 Ohm 1% SMD Resistor,R8,0805,1,0.19,0.19,0.002,0.002,https://robu.in/product/rc0805fr-07330rl-yageo-res-thick-film-0805-330-ohm-1-0-125w1-8w-%C2%B1100ppm-c-pad-smd-t-r/,Status LED resistor
-2.54mm 1x40 Female Header Strip,J1,2.54mm Pitch (Cut to 1x8),1,12.00,12.00,0.13,0.13,https://robu.in/product/2-54mm-1x40-pin-female-single-row-header-strip-pack-of-10/,Socket for MPU-6050
-1x40 Pin 2.54mm Berg Strip Male Header,"J3, J4, J8, J9, J10, J11",2.54mm Pitch (Cut to size),1,4.99,4.99,0.05,0.05,https://robu.in/product/1x40-berg-strip-male-connector/,Motor battery and LED headers
-MPU-6050 3-Axis Accelerometer and Gyro Sensor,MPU1,GY-521 Breakout,1,199.00,199.00,2.15,2.15,https://robu.in/product/mpu-6050-gyro-sensor-2-accelerometer/,Plugs into J1 female header
-55mm Propeller Set for Micro Quadcopters,PROP1-4,55mm 2-Blade (1mm Shaft),1,9.00,9.00,0.10,0.10,https://robu.in/product/720-magnetic-micro-coreless-motor-55-mm-propeller-for-micro-quadcopters-2/,Spare 1mm shaft propellers
-WLY902025 3.7V 400mAh 1S LiPo Battery,BAT1,3.7V 400mAh PCM Protected LiPo,1,279.00,279.00,3.01,3.01,https://robu.in/product/400mah-pcm-protected-micro-li-po-battery-2/,Single-cell 3.7V drone battery
-INVENTO 4Pcs DC 3.7V 8520 8.5x20mm Micro Coreless Motor + 4Pcs 55mm Propeller,"M1, M2, M3, M4",8.5x20mm 3.7V 39000RPM 1mm Shaft + 55mm Props,1,459.00,459.00,4.96,4.96,https://www.amazon.in/Invento-8-5x20mm-Coreless-Propeller-Drones/dp/B07FQZ27GB,4 coreless motors + 4 propellers
-India Shipping (Robu.in Free + Amazon.in Delivery),SHIPPING,Robu Free (>Rs. 499) + Amazon Delivery,1,40.00,40.00,0.43,0.43,https://www.amazon.in/Invento-8-5x20mm-Coreless-Propeller-Drones/dp/B07FQZ27GB,Robu cart Rs. 1074.10 (free ship) + Rs. 40 Amazon delivery
-GRAND TOTAL (Complete Drone Build + All Shipping),,,,,3544.76,,38.28,,Total project cost in INR and USD
+ Designator,Part Name,Quantity,Unit Price (INR),Total Price (INR),Purchase Link
+PCB,Bare X-Frame Drone PCB (5 pcs - 2-Layer + ePost Shipping),1,1971.66,1971.66,https://jlcpcb.com
+U1,Espressif ESP32-S3-WROOM-1-N4R8 Module,1,419.00,419.00,https://robu.in
+U2,AMS1117-3.3 3.3V 1A LDO Voltage Regulator SOT-223,1,33.00,33.00,https://robu.in
+U3,LP4056 SOP-8 Li-Ion Battery Charging IC,2,9.00,18.00,https://robu.in
+Q1-Q4,AO3400 30V 5.8A N-Channel MOSFET SOT-23,4,4.50,18.00,https://robu.in
+D1-D4,1N5819 40V 1A SMA Schottky Diode,7,1.57,10.99,https://robu.in
+USB1,TYPE-C-31-M-39 16P Female USB-C Connector,1,40.00,40.00,https://robu.in
+SW1-SW2,Tact Switch 4-Pin 3x4x2.5mm,4,3.02,12.08,https://robu.in
+C_10U,10uF 25V 0805 SMD Capacitor,5,2.47,12.35,https://robu.in
+C_1U,1uF 50V 0805 SMD Capacitor,11,0.93,10.23,https://robu.in
+C_100N,100nF 50V 0805 MLCC Capacitor,16,0.64,10.24,https://robu.in
+R_5K1,5.1k Ohm 0805 SMD Resistor,24,0.44,10.56,https://robu.in
+R_10K,10k Ohm 0805 SMD Resistor,37,0.28,10.36,https://robu.in
+R_100R,100 Ohm 0805 SMD Resistor,37,0.32,11.84,https://robu.in
+R_4K7,4.7k Ohm 0805 SMD Resistor,45,0.23,10.35,https://robu.in
+R_2K,2k Ohm 0805 SMD Resistor,12,0.89,10.68,https://robu.in
+R_330R,330 Ohm 0805 SMD Resistor,25,0.47,11.75,https://robu.in
+J1-J11,1x40 Pin 2.54mm Male Berg Strip Header,3,4.99,14.97,https://robu.in
+MOD1,MPU-6050 3-Axis Accelerometer and Gyro Sensor,1,154.00,154.00,https://robu.in
+TOOL1,Soldering Kit (Beginner 6-in-1 - Fabricate $5 Deduction),1,571.23,571.23,https://robu.in
+M1-M4,4x 8520 Coreless Motors with 55mm CW/CCW Propellers,1,499.00,499.00,https://amazon.in
+TOTAL,Grand Total (INR),,,3860.29,
