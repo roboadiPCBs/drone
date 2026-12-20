@@ -1,0 +1,161 @@
+ISO-10303-21;
+HEADER;
+FILE_DESCRIPTION(('Protective Cover Canopy for Micro-Quadcopter Flight Controller PCB'),'2;1');
+FILE_NAME('drone_case.step','2026-12-20T14:25:00',('roboadiPCBs'),('Hack Club Fabricate'),'Python STEP Generator','Custom CAD','');
+FILE_SCHEMA(('AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'));
+ENDSEC;
+DATA;
+#10=APPLICATION_CONTEXT('core data for automotive mechanical design processes');
+#11=APPLICATION_PROTOCOL_DEFINITION('international standard','automotive_design',2000,#10);
+#12=PRODUCT_CONTEXT('',#10,'mechanical');
+#13=PRODUCT('drone_case','drone_case','Lightweight 32x32x9mm Protective Canopy Cover for ESP32-S3 Drone PCB',(#12));
+#14=PRODUCT_DEFINITION_FORMATION('','',#13);
+#15=PRODUCT_DEFINITION_CONTEXT('part definition',#10,'design');
+#16=PRODUCT_DEFINITION('design','',#14,#15);
+#17=PRODUCT_DEFINITION_SHAPE('','',#16);
+#18=SHAPE_DEFINITION_REPRESENTATION(#17,#19);
+#19=ADVANCED_BREP_SHAPE_REPRESENTATION('drone_case',(#20,#100),#21);
+#20=AXIS2_PLACEMENT_3D('',#22,#23,#24);
+#21=(GEOMETRIC_REPRESENTATION_CONTEXT(3)GLOBAL_UNCERTAINTY_ASSIGNED_CONTEXT((#25))GLOBAL_UNIT_ASSIGNED_CONTEXT((#26,#27,#28))REPRESENTATION_CONTEXT('Context #1','3D Context with UNIT and UNCERTAINTY'));
+#22=CARTESIAN_POINT('',(0.,0.,0.));
+#23=DIRECTION('',(0.,0.,1.));
+#24=DIRECTION('',(1.,0.,0.));
+#25=UNCERTAINTY_MEASURE_WITH_UNIT(LENGTH_MEASURE(1.E-07),#26,'distance_accuracy_value','confusion accuracy');
+#26=(LENGTH_UNIT()NAMED_UNIT(*)SI_UNIT(.MILLI.,.METRE.));
+#27=(NAMED_UNIT(*)PLANE_ANGLE_UNIT()SI_UNIT($,.RADIAN.));
+#28=(NAMED_UNIT(*)SI_UNIT($,.STERADIAN.)SOLID_ANGLE_UNIT());
+
+#100=MANIFOLD_SOLID_BREP('Protective_Cover_32x32x9mm',#101);
+#101=CLOSED_SHELL('',(#110,#120,#130,#140,#150,#160));
+
+/* Vertices of 32 x 32 x 9 mm Protective Cover */
+#201=CARTESIAN_POINT('',(-16.,-16.,0.));
+#202=CARTESIAN_POINT('',(16.,-16.,0.));
+#203=CARTESIAN_POINT('',(16.,16.,0.));
+#204=CARTESIAN_POINT('',(-16.,16.,0.));
+#205=CARTESIAN_POINT('',(-16.,-16.,9.));
+#206=CARTESIAN_POINT('',(16.,-16.,9.));
+#207=CARTESIAN_POINT('',(16.,16.,9.));
+#208=CARTESIAN_POINT('',(-16.,16.,9.));
+
+#211=VERTEX_POINT('',#201);
+#212=VERTEX_POINT('',#202);
+#213=VERTEX_POINT('',#203);
+#214=VERTEX_POINT('',#204);
+#215=VERTEX_POINT('',#205);
+#216=VERTEX_POINT('',#206);
+#217=VERTEX_POINT('',#207);
+#218=VERTEX_POINT('',#208);
+
+/* Directions */
+#220=DIRECTION('',(1.,0.,0.));
+#221=DIRECTION('',(-1.,0.,0.));
+#222=DIRECTION('',(0.,1.,0.));
+#223=DIRECTION('',(0.,-1.,0.));
+#224=DIRECTION('',(0.,0.,1.));
+#225=DIRECTION('',(0.,0.,-1.));
+
+/* Vectors */
+#230=VECTOR('',#220,1.);
+#231=VECTOR('',#221,1.);
+#232=VECTOR('',#222,1.);
+#233=VECTOR('',#223,1.);
+#234=VECTOR('',#224,1.);
+#235=VECTOR('',#225,1.);
+
+/* Lines */
+#241=LINE('',#201,#230);
+#242=LINE('',#202,#232);
+#243=LINE('',#203,#231);
+#244=LINE('',#204,#233);
+#245=LINE('',#205,#230);
+#246=LINE('',#206,#232);
+#247=LINE('',#207,#231);
+#248=LINE('',#208,#233);
+#249=LINE('',#201,#234);
+#250=LINE('',#202,#234);
+#251=LINE('',#203,#234);
+#252=LINE('',#204,#234);
+
+/* Edge Curves */
+#261=EDGE_CURVE('',#211,#212,#241,.T.);
+#262=EDGE_CURVE('',#212,#213,#242,.T.);
+#263=EDGE_CURVE('',#213,#214,#243,.T.);
+#264=EDGE_CURVE('',#214,#211,#244,.T.);
+#265=EDGE_CURVE('',#215,#216,#245,.T.);
+#266=EDGE_CURVE('',#216,#217,#246,.T.);
+#267=EDGE_CURVE('',#217,#218,#247,.T.);
+#268=EDGE_CURVE('',#218,#215,#248,.T.);
+#269=EDGE_CURVE('',#211,#215,#249,.T.);
+#270=EDGE_CURVE('',#212,#216,#250,.T.);
+#271=EDGE_CURVE('',#213,#217,#251,.T.);
+#272=EDGE_CURVE('',#214,#218,#252,.T.);
+
+/* Bottom Face (Z = 0) */
+#110=ADVANCED_FACE('',(#111),#112,.T.);
+#111=FACE_OUTER_BOUND('',#113,.T.);
+#112=PLANE('',#114);
+#113=EDGE_LOOP('',(#115,#116,#117,#118));
+#114=AXIS2_PLACEMENT_3D('',#201,#225,#220);
+#115=ORIENTED_EDGE('',*,*,#264,.F.);
+#116=ORIENTED_EDGE('',*,*,#263,.F.);
+#117=ORIENTED_EDGE('',*,*,#262,.F.);
+#118=ORIENTED_EDGE('',*,*,#261,.F.);
+
+/* Top Face (Z = 9) */
+#120=ADVANCED_FACE('',(#121),#122,.T.);
+#121=FACE_OUTER_BOUND('',#123,.T.);
+#122=PLANE('',#124);
+#123=EDGE_LOOP('',(#125,#126,#127,#128));
+#124=AXIS2_PLACEMENT_3D('',#205,#224,#220);
+#125=ORIENTED_EDGE('',*,*,#265,.T.);
+#126=ORIENTED_EDGE('',*,*,#266,.T.);
+#127=ORIENTED_EDGE('',*,*,#267,.T.);
+#128=ORIENTED_EDGE('',*,*,#268,.T.);
+
+/* Front Face (Y = -16) */
+#130=ADVANCED_FACE('',(#131),#132,.T.);
+#131=FACE_OUTER_BOUND('',#133,.T.);
+#132=PLANE('',#134);
+#133=EDGE_LOOP('',(#135,#136,#137,#138));
+#134=AXIS2_PLACEMENT_3D('',#201,#223,#220);
+#135=ORIENTED_EDGE('',*,*,#261,.T.);
+#136=ORIENTED_EDGE('',*,*,#270,.T.);
+#137=ORIENTED_EDGE('',*,*,#265,.F.);
+#138=ORIENTED_EDGE('',*,*,#269,.F.);
+
+/* Right Face (X = 16) */
+#140=ADVANCED_FACE('',(#141),#142,.T.);
+#141=FACE_OUTER_BOUND('',#143,.T.);
+#142=PLANE('',#144);
+#143=EDGE_LOOP('',(#145,#146,#147,#148));
+#144=AXIS2_PLACEMENT_3D('',#202,#220,#222);
+#145=ORIENTED_EDGE('',*,*,#262,.T.);
+#146=ORIENTED_EDGE('',*,*,#271,.T.);
+#147=ORIENTED_EDGE('',*,*,#266,.F.);
+#148=ORIENTED_EDGE('',*,*,#270,.F.);
+
+/* Back Face (Y = 16) */
+#150=ADVANCED_FACE('',(#151),#152,.T.);
+#151=FACE_OUTER_BOUND('',#153,.T.);
+#152=PLANE('',#154);
+#153=EDGE_LOOP('',(#155,#156,#157,#158));
+#154=AXIS2_PLACEMENT_3D('',#203,#222,#221);
+#155=ORIENTED_EDGE('',*,*,#263,.T.);
+#156=ORIENTED_EDGE('',*,*,#272,.T.);
+#157=ORIENTED_EDGE('',*,*,#267,.F.);
+#158=ORIENTED_EDGE('',*,*,#271,.F.);
+
+/* Left Face (X = -16) */
+#160=ADVANCED_FACE('',(#161),#162,.T.);
+#161=FACE_OUTER_BOUND('',#163,.T.);
+#162=PLANE('',#164);
+#163=EDGE_LOOP('',(#165,#166,#167,#168));
+#164=AXIS2_PLACEMENT_3D('',#204,#221,#223);
+#165=ORIENTED_EDGE('',*,*,#264,.T.);
+#166=ORIENTED_EDGE('',*,*,#269,.T.);
+#167=ORIENTED_EDGE('',*,*,#268,.F.);
+#168=ORIENTED_EDGE('',*,*,#272,.F.);
+
+ENDSEC;
+END-ISO-10303-21;
