@@ -1,23 +1,24 @@
- Designator,Part Name,Quantity,Unit Price (INR),Total Price (INR),Purchase Link
-PCB,Bare X-Frame Drone PCB (5 pcs - 2-Layer + ePost Shipping),1,1971.66,1971.66,https://jlcpcb.com
-U1,Espressif ESP32-S3-WROOM-1-N4R8 Module,1,419.00,419.00,https://robu.in
-U2,AMS1117-3.3 3.3V 1A LDO Voltage Regulator SOT-223,1,33.00,33.00,https://robu.in
-U3,LP4056 SOP-8 Li-Ion Battery Charging IC,2,9.00,18.00,https://robu.in
-Q1-Q4,AO3400 30V 5.8A N-Channel MOSFET SOT-23,4,4.50,18.00,https://robu.in
-D1-D4,1N5819 40V 1A SMA Schottky Diode,7,1.57,10.99,https://robu.in
-USB1,TYPE-C-31-M-39 16P Female USB-C Connector,1,40.00,40.00,https://robu.in
-SW1-SW2,Tact Switch 4-Pin 3x4x2.5mm,4,3.02,12.08,https://robu.in
-C_10U,10uF 25V 0805 SMD Capacitor,5,2.47,12.35,https://robu.in
-C_1U,1uF 50V 0805 SMD Capacitor,11,0.93,10.23,https://robu.in
-C_100N,100nF 50V 0805 MLCC Capacitor,16,0.64,10.24,https://robu.in
-R_5K1,5.1k Ohm 0805 SMD Resistor,24,0.44,10.56,https://robu.in
-R_10K,10k Ohm 0805 SMD Resistor,37,0.28,10.36,https://robu.in
-R_100R,100 Ohm 0805 SMD Resistor,37,0.32,11.84,https://robu.in
-R_4K7,4.7k Ohm 0805 SMD Resistor,45,0.23,10.35,https://robu.in
-R_2K,2k Ohm 0805 SMD Resistor,12,0.89,10.68,https://robu.in
-R_330R,330 Ohm 0805 SMD Resistor,25,0.47,11.75,https://robu.in
-J1-J11,1x40 Pin 2.54mm Male Berg Strip Header,3,4.99,14.97,https://robu.in
-MOD1,MPU-6050 3-Axis Accelerometer and Gyro Sensor,1,154.00,154.00,https://robu.in
-TOOL1,Soldering Kit (Beginner 6-in-1 - Fabricate $5 Deduction),1,571.23,571.23,https://robu.in
-M1-M4,4x 8520 Coreless Motors with 55mm CW/CCW Propellers,1,499.00,499.00,https://amazon.in
+
+Designator,Part Name,Quantity,Unit Price (INR),Total Price (INR),Purchase Link
+PCB,Bare X-Frame Drone PCB (5 pcs - 2-Layer + ePost Shipping),1,1971.66,1971.66,https://cart.jlcpcb.com/quote
+U1,Espressif ESP32-S3-WROOM-1-N4R8 Module,1,419.00,419.00,https://robu.in/product/esp32-s3-wroom-1-n4r8-module/
+U2,AMS1117-3.3 3.3V 1A LDO Voltage Regulator SOT-223,1,33.00,33.00,https://robu.in/product/ams1117-3-3v-1a-voltage-regulator-sot-223/
+U3,LP4056 SOP-8 Li-Ion Battery Charging IC,2,9.00,18.00,https://robu.in/product/tp4056-1a-li-ion-battery-charging-ic-sop-8/
+Q1-Q4,AO3400 30V 5.8A N-Channel MOSFET SOT-23,4,4.50,18.00,https://robu.in/product/ao3400-30v-5-8a-n-channel-mosfet-sot-23/
+D1-D4,1N5819 40V 1A SMA Schottky Diode,7,1.57,10.99,https://robu.in/product/1n5819-40v-1a-schottky-diode-sma/
+USB1,TYPE-C-31-M-39 16P Female USB-C Connector,1,40.00,40.00,https://robu.in/product/usb-type-c-16-pin-female-connector-smd/
+SW1-SW2,Tact Switch 4-Pin 3x4x2.5mm,4,3.02,12.08,https://robu.in/product/3x4x2-5mm-4-pin-smd-tact-switch/
+C_10U,10uF 25V 0805 SMD Capacitor,5,2.47,12.35,https://robu.in/product/0805-10uf-25v-smd-ceramic-capacitor/
+C_1U,1uF 50V 0805 SMD Capacitor,11,0.93,10.23,https://robu.in/product/0805-1uf-50v-smd-ceramic-capacitor/
+C_100N,100nF 50V 0805 MLCC Capacitor,16,0.64,10.24,https://robu.in/product/0805-100nf-50v-smd-ceramic-capacitor/
+R_5K1,5.1k Ohm 0805 SMD Resistor,24,0.44,10.56,https://robu.in/product/0805-5-1k-ohm-smd-resistor/
+R_10K,10k Ohm 0805 SMD Resistor,37,0.28,10.36,https://robu.in/product/0805-10k-ohm-smd-resistor/
+R_100R,100 Ohm 0805 SMD Resistor,37,0.32,11.84,https://robu.in/product/0805-100-ohm-smd-resistor/
+R_4K7,4.7k Ohm 0805 SMD Resistor,45,0.23,10.35,https://robu.in/product/0805-4-7k-ohm-smd-resistor/
+R_2K,2k Ohm 0805 SMD Resistor,12,0.89,10.68,https://robu.in/product/0805-2k-ohm-smd-resistor/
+R_330R,330 Ohm 0805 SMD Resistor,25,0.47,11.75,https://robu.in/product/0805-330-ohm-smd-resistor/
+J1-J11,1x40 Pin 2.54mm Male Berg Strip Header,3,4.99,14.97,https://robu.in/product/1x40-berg-strip-male-connector/
+MOD1,MPU-6050 3-Axis Accelerometer and Gyro Sensor,1,154.00,154.00,https://robu.in/product/mpu-6050-module-3-axis-analog-gyro-sensors-3-axis-accelerometer-module/
+TOOL1,Soldering Kit (Beginner 6-in-1 - Fabricate $5 Deduction),1,571.23,571.23,https://robu.in/product/soldering-iron-kit-60w-adjustable-temperature-6-in-1/
+M1-M4,4x 8520 Coreless Motors with 55mm CW/CCW Propellers,1,499.00,499.00,https://www.amazon.in/dp/B08L5V8N1T
 TOTAL,Grand Total (INR),,,3860.29,
